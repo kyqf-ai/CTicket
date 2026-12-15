@@ -1,0 +1,53 @@
+name: CI
+on: [push, pull_request]
+
+env:
+  PYTHONUTF8: "1"
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shared: ["OFF", "ON"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: sh build.sh
+      - name: dist/ is in sync with src/
+        run: git diff --exit-code -- dist
+      - run: cmake -S . -B build-ci -DCTICKET_BUILD_SHARED=${{ matrix.shared }}
+      - run: cmake --build build-ci --parallel
+      - run: ctest --test-dir build-ci --output-on-failure
+      - run: cmake --install build-ci --prefix "$RUNNER_TEMP/inst"
+
+  msvc:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shared: ["OFF", "ON"]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build-ci -DCTICKET_BUILD_SHARED=${{ matrix.shared }}
+      - run: cmake --build build-ci --config Release --parallel
+      - run: ctest --test-dir build-ci -C Release --output-on-failure
+
+  mingw:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-python
+      - run: cmake -S . -B build-ci -G Ninja
+      - run: cmake --build build-ci
+      - run: ctest --test-dir build-ci --output-on-failure

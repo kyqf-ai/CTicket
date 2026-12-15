@@ -1,0 +1,18 @@
+# 合并顺序（自上而下 = 依赖层次）。amalgamate.py 按此顺序拼接 src/ 下文件。
+tk_internal.h
+tk_util.c
+tk_text.c
+tk_fields.c
+tk_displaylist.c
+tk_profile.c
+tk_template.c
+tk_report.c
+tk_raster.c
+tk_io.c
+tk_layout.c
+tk_frf.c
+tk_editor.c
+tk_win_common.c
+tk_win_font.c
+tk_win_print.c
+tk_win_preview.c

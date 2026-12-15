@@ -1,0 +1,20 @@
+# 磅单变量 -> 字段路径（UTF-8）。名称=路径[,shrink]；shrink = 放不下时压窄字宽而不是截断（数值类字段）
+磅单标题=title
+单号=id
+日期时间=datetime
+单位=unit
+发货单位=sender
+收货单位=receiver
+货物名称=goods
+承运单位=carrier
+车号=plate
+毛重=gross,shrink
+皮重=tare,shrink
+扣重=deduct,shrink
+净重=net,shrink
+单价=price,shrink
+金额=amount,shrink
+进出=dir
+司磅员=op
+驾驶员=driver
+备注=remark
